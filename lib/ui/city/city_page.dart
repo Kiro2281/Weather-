@@ -30,11 +30,21 @@ class _CityPageState extends State<CityPage> {
             } else if (state is LoadedCityState) {
               final cities = state.list;
               return Column(
+                mainAxisSize: .min,
                 children: [
-                  TextField(
-                    onChanged: ((value) {
-                      _cityBloc.add(SearchCityEvent(name: value));
-                    }),
+                  Center(
+                    child: SizedBox(height: 100,
+                      child:
+                    TextField(
+                      style: const TextStyle(fontSize: 16),
+                      decoration: const InputDecoration(
+                        contentPadding: EdgeInsets.symmetric(vertical: 12,horizontal: 16)
+                      ),
+                      onChanged: ((value) {
+                        _cityBloc.add(SearchCityEvent(name: value));
+                      }),
+                    ),
+                    ),
                   ),
                   Expanded(
                     child: ListView.separated(

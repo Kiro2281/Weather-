@@ -43,7 +43,7 @@ class _WeatherPageState extends State<WeatherPage> {
                   children: [
                       Text('Широта: ${w.latitude}'),
                       Text('Долгота: ${w.longitude}'),
-                      Text('Температура: ${w.temperatureUnit}')
+                      Text('Температура: ${w.temperature} ${w.temperatureUnit}')
                   ],
                 ),
               );
